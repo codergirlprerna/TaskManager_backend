@@ -1,5 +1,6 @@
 package com.taskmanager.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.List;
@@ -16,10 +17,12 @@ public class User {
     private String email;
 
     @Column(nullable = false)
+    @JsonIgnore                    // ← added
     private String password;
 
     private String name;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnore                    // ← added
     private List<Task> tasks;
 }

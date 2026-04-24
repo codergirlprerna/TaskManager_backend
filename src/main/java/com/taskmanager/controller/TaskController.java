@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.Map;
 
 @RestController @RequestMapping("/api/tasks") @RequiredArgsConstructor
 public class TaskController {
@@ -32,6 +33,6 @@ public class TaskController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id, Authentication auth) {
         taskService.deleteTask(id, auth.getName());
-        return ResponseEntity.ok("Deleted");
+        return ResponseEntity.ok(Map.of("message", "Deleted"));
     }
 }

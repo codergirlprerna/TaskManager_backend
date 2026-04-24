@@ -1,5 +1,6 @@
 package com.taskmanager.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -18,14 +19,15 @@ public class Task {
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Builder.Default                                    // ← add this
+    @Builder.Default
     private TaskStatus status = TaskStatus.PENDING;
 
-    @Builder.Default                                    // ← add this
+    @Builder.Default
     private LocalDateTime createdAt = LocalDateTime.now();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonIgnore                    // ← added
     private User user;
 
     public enum TaskStatus { PENDING, IN_PROGRESS, COMPLETED }
